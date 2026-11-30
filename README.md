@@ -24,6 +24,26 @@ Once you complete the README.md file, create an ER Diagram based on the relation
 ### Deliverable 1 (5 Points)
 All relationships are identified, including the relationships that are formed when identifying the new **associative entities**
 
+1) Student <int> Fills <int> Seat / Seat <int> Filled <int> Student
+	- One to One Relationship, One Student will fill one Seat 
+	
+2) Student <int> Takes <int> Course / Students <int> can take many <int> course
+ 	- Many to Many Relationship, Many Students can take Many Course 
+
+
+3) Course <int> Has <int> Selection / Courses <int> belong to Many <int> Selection
+		- One to Many, Many Courses can belong to Selection 
+
+
+4) Instructor <int> Teaches <int> Course 
+	- One to Many Relationship, Instructor can teach many courses 
+
+5) Professor <int> Teaches <int> Selection / Professor <int> owns many <int> Selection
+	- One to Many Relationship, 
+	
+6) Student <int> Has <int> Enrollement / Student <int> can <int> Enrollment
+	- One to Many Relationship 
+
 
 ### Deliverable 2 (5 Points)
 Update the ReadMe.md file to reflect the relationships. The relationships adhere to the following bullet points below.
@@ -33,8 +53,27 @@ Update the ReadMe.md file to reflect the relationships. The relationships adhere
 - Bi-direction of the relationship is represented
 
 
+
 ### Deliverable 3 (5 Points)
 A conceptual Entity Relationship Diagram(ERD) is created to reflect all entities and relationships identified in the write-up
+
+Assumptions: 
+
+Can a student take more than one course? Yes. The ERD shows students taking one or more courses.
+Can a course have no students? No. Each course has one or more students.
+Can a student exist without a seat? No. STUDENT and SEAT have a mandatory one-to-one relationship.
+Can a seat exist without a student? No. The same one-to-one rule applies in reverse.
+Can a course have more than one instructor? No. Each course is taught by exactly one instructor.
+Can an instructor teach zero courses? No. Each instructor teaches one or more courses.
+Can a section be taught by more than one professor? No. Each section has exactly one professor.
+Can a professor teach zero sections? Yes. Professors teach zero or more sections.
+Can a section belong to more than one course? No. (assumed; the ERD draws this line as many-to-many, so confirm it)
+Can a student enroll in the same course twice? No. (assumed)
+Can a student have more than one enrollment? Yes. Each student has one or more enrollments. (this follows from the ENROLLMENT associative entity)
+Can a student have a seat in more than one seat assignment? No. (assumed; this follows from the one-to-one rule)
+Can an instructor and a professor be the same person? No. (assumed; the ERD has separate entities for each)
+Can a student's address change? Yes. (assumed; the address is a regular attribute, not part of the key)
+
 
 ## Submission Guidelines
 
