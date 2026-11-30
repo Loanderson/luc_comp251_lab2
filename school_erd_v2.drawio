@@ -1,0 +1,86 @@
+<mxfile host="app.diagrams.net" agent="Claude" version="24.0.0">
+  <diagram name="School ERD" id="school-erd-2">
+    <mxGraphModel dx="1000" dy="700" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="700" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- Entities -->
+        <mxCell id="student" value="STUDENT" style="swimlane;fontStyle=1;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeLast=0;collapsible=0;marginBottom=0;html=1;" vertex="1" parent="1">
+          <mxGeometry x="300" y="40" width="200" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="student_attr" value="*student_id&#xa;student_name&#xa;student_address" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;html=0;" vertex="1" parent="student">
+          <mxGeometry y="26" width="200" height="64" as="geometry" />
+        </mxCell>
+
+        <mxCell id="seat" value="SEAT" style="swimlane;fontStyle=1;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeLast=0;collapsible=0;marginBottom=0;html=1;" vertex="1" parent="1">
+          <mxGeometry x="620" y="40" width="180" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="seat_attr" value="*seat_no&#xa;seat_position" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;html=0;" vertex="1" parent="seat">
+          <mxGeometry y="26" width="180" height="44" as="geometry" />
+        </mxCell>
+
+        <mxCell id="enrollment" value="ENROLLMENT" style="swimlane;fontStyle=1;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeLast=0;collapsible=0;marginBottom=0;html=1;" vertex="1" parent="1">
+          <mxGeometry x="20" y="160" width="220" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="enrollment_attr" value="*student_id&#xa;*course_name&#xa;*course_number" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;html=0;" vertex="1" parent="enrollment">
+          <mxGeometry y="26" width="220" height="64" as="geometry" />
+        </mxCell>
+
+        <mxCell id="instructor" value="INSTRUCTOR" style="swimlane;fontStyle=1;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeLast=0;collapsible=0;marginBottom=0;html=1;" vertex="1" parent="1">
+          <mxGeometry x="20" y="330" width="200" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="instructor_attr" value="*instructor_no&#xa;instructor_name&#xa;instructor_faculty" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;html=0;" vertex="1" parent="instructor">
+          <mxGeometry y="26" width="200" height="64" as="geometry" />
+        </mxCell>
+
+        <mxCell id="course" value="COURSE" style="swimlane;fontStyle=1;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeLast=0;collapsible=0;marginBottom=0;html=1;" vertex="1" parent="1">
+          <mxGeometry x="300" y="330" width="200" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="course_attr" value="*course_name&#xa;*course_number" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;html=0;" vertex="1" parent="course">
+          <mxGeometry y="26" width="200" height="44" as="geometry" />
+        </mxCell>
+
+        <mxCell id="section" value="SECTION" style="swimlane;fontStyle=1;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeLast=0;collapsible=0;marginBottom=0;html=1;" vertex="1" parent="1">
+          <mxGeometry x="620" y="330" width="180" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="section_attr" value="*section_number" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;html=0;" vertex="1" parent="section">
+          <mxGeometry y="26" width="180" height="34" as="geometry" />
+        </mxCell>
+
+        <mxCell id="professor" value="PROFESSOR" style="swimlane;fontStyle=1;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeLast=0;collapsible=0;marginBottom=0;html=1;" vertex="1" parent="1">
+          <mxGeometry x="620" y="490" width="200" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="professor_attr" value="*professor_id&#xa;professor_name&#xa;professor_faculty" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;html=0;" vertex="1" parent="professor">
+          <mxGeometry y="26" width="200" height="64" as="geometry" />
+        </mxCell>
+
+        <!-- Relationships (crow's foot; startArrow is the marker nearest the source entity) -->
+        <mxCell id="rel_fills" value="fills" style="edgeStyle=entityRelationEdgeStyle;fontSize=12;html=1;startArrow=ERmandOne;endArrow=ERmandOne;rounded=0;" edge="1" parent="1" source="student" target="seat">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="rel_student_has_enrollment" value="has" style="edgeStyle=entityRelationEdgeStyle;fontSize=12;html=1;startArrow=ERmandOne;endArrow=ERoneToMany;rounded=0;" edge="1" parent="1" source="student" target="enrollment">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="rel_course_has_enrollment" value="has" style="edgeStyle=entityRelationEdgeStyle;fontSize=12;html=1;startArrow=ERmandOne;endArrow=ERoneToMany;rounded=0;" edge="1" parent="1" source="course" target="enrollment">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="rel_teaches_instr" value="teaches" style="edgeStyle=entityRelationEdgeStyle;fontSize=12;html=1;startArrow=ERmandOne;endArrow=ERoneToMany;rounded=0;" edge="1" parent="1" source="instructor" target="course">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="rel_has_section" value="has" style="edgeStyle=entityRelationEdgeStyle;fontSize=12;html=1;startArrow=ERoneToMany;endArrow=ERoneToMany;rounded=0;" edge="1" parent="1" source="course" target="section">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="rel_teaches_prof" value="teaches" style="edgeStyle=entityRelationEdgeStyle;fontSize=12;html=1;startArrow=ERmandOne;endArrow=ERzeroToMany;rounded=0;" edge="1" parent="1" source="professor" target="section">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
